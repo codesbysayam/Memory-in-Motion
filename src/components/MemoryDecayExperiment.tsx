@@ -25,7 +25,7 @@ export const MemoryDecayExperiment: React.FC = () => {
   const [distractorType, setDistractorType] = useState<'neutral' | 'unrelated'>('neutral');
 
   const dim = 16;
-  const targetFact: Fact = { key: 'France', value: 'Paris', category: 'Europe' };
+  const targetFact = useMemo<Fact>(() => ({ key: 'France', value: 'Paris', category: 'Europe' }), []);
 
   // Candidate values to decode against
   const candidatePool: Fact[] = useMemo(() => {
